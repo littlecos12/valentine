@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffe6e6;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        #container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            max-width: 90%;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        h1 { color: #ff4d6d; margin-bottom: 20px; }
+
+        .buttons {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 18px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #adb5bd; color: white; }
+
+        /* The hidden photo styling */
+        #celebrationPhoto {
+            display: none;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: zoomIn 0.8s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        #emoji-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <h1 id="question">Will you be my Valentine? 🌹</h1>
+        
+        <img id="celebrationPhoto" src="" alt="Our Photo">
+
+        <div class="buttons" id="buttonGroup">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onclick="askAgain()">No</button>
+        </div>
+    </div>
+
+    <div id="emoji-rain"></div>
+
+    <script>
+        // CHANGE THIS: Paste your image link or file name between the quotes below
+        const imageUrl = "https://photos.google.com/photo/AF1QipM227ooGsFDFSuweM0kYXRo8_qId_KkXvs4tR-j.jpg"; 
+
+        let noCount = 0;
+        const phrases = [
+            "Are you sure?",
+            "Really sure??",
+            "Think again! 🥺",
+            "Last chance! 💔",
+            "Surely not?",
+            "You're breaking my heart...",
+            "Don't be so cold!",
+            "I'm gonna cry... 😭"
+        ];
+
+        function askAgain() {
+            noCount++;
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const question = document.getElementById('question');
+
+            // Change question text
+            question.innerText = phrases[Math.min(noCount - 1, phrases.length - 1)];
+
+            // Make the 'Yes' button bigger
+            let currentSize = 18 + (noCount * 12);
+            yesBtn.style.fontSize = currentSize + 'px';
+            yesBtn.style.padding = (10 + noCount * 4) + 'px ' + (25 + noCount * 8) + 'px';
+            
+            // Optional: Move the No button slightly to make it "harder" to click
+            noBtn.style.transform = `scale(${Math.max(0.4, 1 - noCount * 0.1)})`;
+        }
+
+        function celebrate() {
+            const question = document.getElementById('question');
+            const buttons = document.getElementById('buttonGroup');
+            const photo = document.getElementById('celebrationPhoto');
+
+            // Update UI
+            question.innerText = "Yay! See you on the 14th! ❤️";
+            buttons.style.display = "none";
+            
+            // Show the photo
+            photo.src = imageUrl;
+            photo.style.display = "block";
+            
+            // Rain hearts
+            for (let i = 0; i < 100; i++) {
+                setTimeout(createHeart, i * 60);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            const heartTypes = ['❤️', '💖', '💝', '💕', '🌹'];
+            heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            heart.style.opacity = Math.random();
+            document.getElementById('emoji-rain').appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+    </script>
+</body>
+</html>
